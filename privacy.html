@@ -25,7 +25,7 @@
   <div class="card legal-card">
 
     <h1>Privacyverklaring Yushin</h1>
-    <p class="muted legal-meta">Versie 1.0 &mdash; 3 september 2026</p>
+    <p class="muted legal-meta">Versie 1.1 &mdash; 13 december 2026</p>
 
     <h2>Wie zijn wij</h2>
     <p>
@@ -52,7 +52,7 @@
     <h2>Voor welke verwerkingen zijn wij verantwoordelijk?</h2>
     <p>
       DanYuZen treedt zelf op als verwerkingsverantwoordelijke voor het accountbeheer van
-      praktijkgebruikers, contract- en facturatiegegevens, en de noodzakelijke
+      praktijkgebruikers, contract- en facturatiegegevens en de noodzakelijke
       beveiligingslogs van de dienst.
     </p>
     <p>
@@ -62,7 +62,7 @@
       eigen privacyverklaring.
     </p>
 
-    <h2>Welke gegevens verzamelen we, en waarom?</h2>
+    <h2>Welke gegevens verzamelen we en waarom?</h2>
     <ul>
       <li>Naam, e-mailadres en rol van praktijkgebruikers &mdash; voor accountbeheer.</li>
       <li>Facturatiegegevens &mdash; op basis van de wettelijke boekhoudplicht.</li>
@@ -89,16 +89,23 @@
 
     <h2>Met wie delen we gegevens?</h2>
     <p>
-      Wij schakelen de volgende zorgvuldig geselecteerde dienstverleners (subverwerkers)
-      in: <strong>Cloudflare</strong> (hosting/infrastructuur), <strong>Mollie</strong>
-      (betalingsverwerking) en <strong>Resend</strong> (transactionele e-mail, zoals
-      registratiebevestigingen). Wij houden een actuele lijst van subverwerkers bij en
-      leggen elke subverwerker passende gegevensbeschermingsverplichtingen op.
+      Wij schakelen de volgende dienstverleners in:
+      <strong>Render</strong> (hosting van de server, regio Frankfurt),
+      <strong>[naam, regio en rol van de databankhost: voor publicatie in te vullen]</strong>
+      (de Postgres-databank),
+      <strong>GitHub</strong> (hosting van de webpagina's; GitHub ziet de IP-adressen van
+      bezoekers van die pagina's, maar geen ingevulde antwoorden),
+      <strong>Resend</strong> (e-mail, zoals registratiebevestigingen) en
+      <strong>Mollie</strong> (betalingen). Mollie is voor de betalingen zelf ook
+      verantwoordelijke voor zijn wettelijke verplichtingen. Met de andere partijen bestaat
+      een verwerkersovereenkomst via hun voorwaarden. Wij houden een actuele lijst van
+      onze dienstverleners bij.
     </p>
     <p>
-      Voor zover gegevens buiten de Europese Economische Ruimte worden verwerkt, gebeurt
-      dit enkel op basis van een geldig doorgiftemechanisme (zoals een
-      adequaatheidsbesluit of Standard Contractual Clauses).
+      Render, GitHub en Resend zijn Amerikaanse bedrijven. Voor zover gegevens buiten de
+      Europese Economische Ruimte worden verwerkt, steunen wij op het EU-VS Data Privacy
+      Framework of op Standard Contractual Clauses uit hun verwerkersovereenkomsten.
+      Pati&euml;ntgegevens bewaren wij in de databank en gaan niet naar Resend, Mollie of GitHub.
     </p>
 
     <h2>Hoe lang bewaren we gegevens?</h2>
@@ -125,10 +132,12 @@
 
     <h2>Beveiliging</h2>
     <p>
-      Wij passen passende technische en organisatorische maatregelen toe om
-      persoonsgegevens te beveiligen, waaronder toegangsbeheer, meerfactorauthenticatie
-      voor beheerders, versleutelde verbindingen (TLS), scheiding van gegevens per
-      praktijk (tenant-isolatie), audit-logging, back-ups en een incidentresponsprocedure.
+      Wij passen technische en organisatorische maatregelen toe om persoonsgegevens te
+      beveiligen: toegangsbeheer met aparte rollen, wachtwoorden die enkel als hash
+      worden bewaard, versleutelde verbindingen (TLS), scheiding van gegevens per praktijk,
+      een auditlogboek en een beperking van het aantal inlogpogingen en andere verzoeken per
+      adres. Bij een datalek volgen wij een vaste procedure. Wij melden een lek zonder
+      onnodige vertraging aan uw praktijk.
     </p>
 
     <h2>Geen verkoop van gegevens</h2>
