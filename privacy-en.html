@@ -25,7 +25,7 @@
   <div class="card legal-card">
 
     <h1>Yushin Privacy Policy</h1>
-    <p class="muted legal-meta">Version 1.0 &mdash; 3 September 2026</p>
+    <p class="muted legal-meta">Version 1.1 &mdash; 13 December 2026</p>
 
     <h2>Who we are</h2>
     <p>
@@ -85,16 +85,22 @@
 
     <h2>Who do we share data with?</h2>
     <p>
-      We engage the following carefully selected service providers (sub-processors):
-      <strong>Cloudflare</strong> (hosting/infrastructure), <strong>Mollie</strong>
-      (payment processing), and <strong>Resend</strong> (transactional email, such as
-      registration confirmations). We maintain an up-to-date list of sub-processors and
-      impose appropriate data protection obligations on each one.
+      We engage the following service providers:
+      <strong>Render</strong> (server hosting, Frankfurt region),
+      <strong>[name, region and role of the database host: to be filled in before publication]</strong>
+      (the Postgres database),
+      <strong>GitHub</strong> (hosting of the web pages; GitHub sees visitors' IP addresses but
+      not the answers entered),
+      <strong>Resend</strong> (email, such as registration confirmations) and
+      <strong>Mollie</strong> (payments). For payments, Mollie is also a controller for its own
+      legal obligations. With the other parties we have a data processing agreement through
+      their terms. We maintain an up-to-date list of our service providers.
     </p>
     <p>
-      Where data is processed outside the European Economic Area, this only happens on the
-      basis of a valid transfer mechanism (such as an adequacy decision or Standard
-      Contractual Clauses).
+      Render, GitHub and Resend are US companies. Where data is processed outside the European
+      Economic Area, we rely on the EU-US Data Privacy Framework or on Standard Contractual
+      Clauses from their data processing agreements. Patient data is kept in the database and
+      is not sent to Resend, Mollie or GitHub.
     </p>
 
     <h2>How long do we keep data?</h2>
@@ -120,10 +126,11 @@
 
     <h2>Security</h2>
     <p>
-      We apply appropriate technical and organizational measures to secure personal data,
-      including access management, multi-factor authentication for administrators,
-      encrypted connections (TLS), separation of data per practice (tenant isolation),
-      audit logging, backups, and an incident response procedure.
+      We apply technical and organizational measures to secure personal data: access
+      management with separate roles, passwords stored only as a hash, encrypted
+      connections (TLS), separation of data per practice, an audit log, and a limit on the
+      number of login attempts and other requests per address. We follow a fixed procedure
+      for data breaches and notify your practice without undue delay.
     </p>
 
     <h2>No sale of data</h2>
