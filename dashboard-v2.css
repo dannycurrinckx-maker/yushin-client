@@ -1,0 +1,49 @@
+/* Yushin sessiedashboard — design-laag v2 (zelfde concept als styles-v2.css, in de marine/goud-stijl van het dashboard). */
+:root{--gold-hi:#f0cd94;--gold-lo:#a9742f;--ease:cubic-bezier(.2,.8,.2,1)}
+html,body{background:
+  radial-gradient(900px 520px at 12% -8%,rgba(217,167,91,.18),transparent 60%),
+  radial-gradient(800px 600px at 100% 10%,rgba(79,174,130,.08),transparent 60%),
+  linear-gradient(180deg,#0e1a2e 0%,#0a1220 60%) fixed !important}
+.sidebar{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01)),var(--bg-2);
+  box-shadow:12px 0 40px rgba(0,0,0,.35);border-right:1px solid rgba(217,167,91,.18)}
+.brand-mark{box-shadow:0 0 0 4px rgba(217,167,91,.12),0 8px 20px rgba(0,0,0,.5),0 0 24px rgba(217,167,91,.3);animation:yfloat 6s ease-in-out infinite}
+@keyframes yfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.brand-name{background:linear-gradient(180deg,#fff,var(--gold-hi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-item{border-radius:12px;transition:transform .15s var(--ease),background .2s,color .2s,box-shadow .2s}
+.nav-item:hover{transform:translateX(4px);color:var(--text);background:rgba(255,255,255,.04)}
+.nav-item.active{box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 6px 16px rgba(0,0,0,.35),0 0 18px rgba(217,167,91,.12)}
+.page-title{background:linear-gradient(180deg,#fff,var(--gold-hi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.avatar{box-shadow:0 0 0 4px rgba(217,167,91,.12),0 6px 14px rgba(0,0,0,.45)}
+
+.card{position:relative;border-radius:18px;
+  background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015) 40%),var(--panel);
+  border:1px solid rgba(217,167,91,.2);
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 22px 50px rgba(0,0,0,.4),0 5px 12px rgba(0,0,0,.28);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+.card::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(240,205,148,.65),transparent)}
+@media (hover:hover){.card:hover{transform:translateY(-3px);border-color:rgba(217,167,91,.38);box-shadow:0 1px 0 rgba(255,255,255,.09) inset,0 30px 70px rgba(0,0,0,.46),0 8px 16px rgba(0,0,0,.3)}}
+
+.btn{border-radius:12px;padding:11px 20px;font-weight:700;letter-spacing:.02em;position:relative;margin-bottom:4px;
+  transition:transform .12s var(--ease),box-shadow .12s var(--ease),filter .2s,border-color .2s,color .2s}
+.btn-primary{color:#1a1207;background:linear-gradient(180deg,var(--gold-hi) 0%,#d9a75b 50%,var(--gold-lo) 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 -2px 0 rgba(0,0,0,.18) inset,0 5px 0 #7a5420,0 10px 18px rgba(0,0,0,.45);text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 -2px 0 rgba(0,0,0,.18) inset,0 7px 0 #7a5420,0 16px 24px rgba(0,0,0,.45)}
+.btn-primary:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 1px 0 #7a5420,0 3px 8px rgba(0,0,0,.4)}
+.btn-ghost,.btn-danger{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01));
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 4px 0 rgba(0,0,0,.35),0 8px 14px rgba(0,0,0,.28)}
+.btn-ghost:hover,.btn-danger:hover{transform:translateY(-2px)}
+.btn-ghost:active,.btn-danger:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.btn:focus-visible,.nav-item:focus-visible,.session-row:focus-visible{outline:3px solid rgba(240,205,148,.7);outline-offset:3px}
+.btn-small{margin-bottom:0}
+
+.session-row{border-radius:12px;transition:transform .15s var(--ease),background .2s}
+.session-row:hover{transform:translateX(4px);background:rgba(217,167,91,.07)}
+.pattern-track{height:10px;box-shadow:0 2px 4px rgba(0,0,0,.5) inset}
+.pattern-fill{box-shadow:0 0 12px rgba(240,205,148,.5)}
+.link-input,.admin-select{background:rgba(5,10,20,.5);border-color:rgba(217,167,91,.25);box-shadow:0 2px 6px rgba(0,0,0,.35) inset;border-radius:10px}
+.link-input:focus,.admin-select:focus{outline:none;border-color:var(--gold);box-shadow:0 2px 6px rgba(0,0,0,.35) inset,0 0 0 3px rgba(217,167,91,.28)}
+.qr-code-box{box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 3px rgba(217,167,91,.4)}
+.notice-box{border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.page-active{animation:yrise .5s var(--ease) both}
+@keyframes yrise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card:hover{transform:none}}
