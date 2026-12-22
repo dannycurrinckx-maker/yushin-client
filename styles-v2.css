@@ -1,0 +1,125 @@
+/* Yushin — design-laag v2: diepte, 3D-knoppen, glas-kaarten.
+   Wordt NA styles.css geladen; verwijder de <link> om terug te gaan naar de oude stijl. */
+:root{
+  --gold-hi:#e8d29b; --gold-lo:#a98943; --deep:#121c17;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+html{scroll-behavior:smooth;background:#131c17}
+body{
+  font-family:"Inter","Montserrat","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  background:
+    radial-gradient(900px 500px at 12% -5%, rgba(200,169,107,.16), transparent 60%),
+    radial-gradient(700px 500px at 100% 20%, rgba(123,174,140,.10), transparent 60%),
+    radial-gradient(900px 700px at 50% 120%, rgba(139,30,30,.10), transparent 60%),
+    linear-gradient(180deg,#1b2822 0%,#131c17 100%);
+  background-attachment:fixed;
+}
+h1,h2,.hero-title,.topbar .brand{font-family:"Playfair Display",Georgia,serif;letter-spacing:.01em}
+.topbar .brand{font-size:26px;text-shadow:0 2px 14px rgba(200,169,107,.35)}
+.topbar{padding:10px 4px;border-bottom:1px solid rgba(200,169,107,.15)}
+
+/* Kaarten: glas met diepte */
+.card{
+  position:relative;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 40%),rgba(37,51,44,.82);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  border:1px solid rgba(200,169,107,.22);
+  border-radius:18px;
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 24px 60px rgba(0,0,0,.45),0 6px 14px rgba(0,0,0,.3);
+  transform-style:preserve-3d;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s;
+  will-change:transform;
+}
+.card::before{ /* gouden glans bovenaan */
+  content:"";position:absolute;left:18px;right:18px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(232,210,155,.7),transparent);
+}
+@media (hover:hover){
+  .card:hover{border-color:rgba(200,169,107,.4);box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 34px 80px rgba(0,0,0,.5),0 8px 18px rgba(0,0,0,.3)}
+}
+
+/* Knoppen: echte 3D-toets */
+.btn{
+  position:relative;border:0;border-radius:12px;padding:12px 20px;font-size:14px;font-weight:700;letter-spacing:.02em;
+  transition:transform .12s var(--ease),box-shadow .12s var(--ease),filter .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn-primary{
+  color:#1b2418;
+  background:linear-gradient(180deg,var(--gold-hi) 0%,var(--accent) 48%,var(--gold-lo) 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 -2px 0 rgba(0,0,0,.18) inset,
+             0 5px 0 #7d6530,0 10px 18px rgba(0,0,0,.45);
+  text-shadow:0 1px 0 rgba(255,255,255,.35);
+  margin-bottom:5px;
+}
+.btn-primary:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-2px);
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 -2px 0 rgba(0,0,0,.18) inset,0 7px 0 #7d6530,0 16px 24px rgba(0,0,0,.45)}
+.btn-primary:active:not(:disabled){transform:translateY(4px);
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -1px 0 rgba(0,0,0,.2) inset,0 1px 0 #7d6530,0 3px 8px rgba(0,0,0,.4)}
+.btn-primary:disabled{filter:grayscale(.4);box-shadow:0 5px 0 #5c4c26,0 8px 14px rgba(0,0,0,.35)}
+.btn-ghost,.btn-secondary{
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+  color:var(--ink);border:1px solid rgba(200,169,107,.4);
+  box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 4px 0 rgba(0,0,0,.35),0 8px 14px rgba(0,0,0,.3);
+  margin-bottom:4px;
+}
+.btn-ghost:hover,.btn-secondary:hover{border-color:var(--accent);color:var(--gold-hi);transform:translateY(-2px)}
+.btn-ghost:active,.btn-secondary:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.3)}
+.btn:focus-visible,.opt-btn:focus-visible,.lang-btn:focus-visible{outline:3px solid rgba(232,210,155,.7);outline-offset:3px}
+
+/* Antwoordknoppen */
+.opt-btn{
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+  border:1px solid rgba(200,169,107,.28);border-radius:14px;padding:14px 16px;
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 4px 0 rgba(0,0,0,.35),0 10px 18px rgba(0,0,0,.25);
+  transition:transform .15s var(--ease),border-color .2s,box-shadow .15s var(--ease),background .2s;
+}
+.opt-btn:hover{border-color:var(--accent);transform:translateY(-3px) translateZ(0);background:linear-gradient(180deg,rgba(200,169,107,.18),rgba(200,169,107,.04))}
+.opt-btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.3)}
+
+/* Taalknoppen */
+.lang-btn{border-radius:10px;padding:5px 11px;transition:all .2s var(--ease)}
+.lang-btn.active{background:rgba(200,169,107,.14);box-shadow:0 0 0 1px var(--accent),0 4px 12px rgba(200,169,107,.25)}
+
+/* Formulieren */
+.field input,input[type="text"],input[type="email"],input[type="password"]{
+  background:rgba(10,16,13,.45);border:1px solid rgba(200,169,107,.25);border-radius:10px;padding:12px 14px;
+  box-shadow:0 2px 6px rgba(0,0,0,.35) inset;transition:border-color .2s,box-shadow .2s;
+}
+.field input:focus,input:focus{outline:none;border-color:var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.35) inset,0 0 0 3px rgba(200,169,107,.28)}
+
+/* Logo: zwevend met gouden ring */
+.hero-logo{
+  position:relative;border-radius:50%;
+  box-shadow:0 0 0 2px rgba(232,210,155,.55),0 0 0 8px rgba(200,169,107,.10),0 18px 40px rgba(0,0,0,.6),0 0 60px rgba(200,169,107,.25);
+  animation:yfloat 6s ease-in-out infinite;
+}
+@keyframes yfloat{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-8px) rotateX(6deg)}}
+.hero-title{font-size:26px;background:linear-gradient(180deg,#fff,#e8d29b);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Voortgang en resultaten */
+.progress{height:10px;border-radius:99px;background:rgba(0,0,0,.35);box-shadow:0 2px 4px rgba(0,0,0,.5) inset}
+.progress-fill{border-radius:99px;background:linear-gradient(90deg,var(--gold-lo),var(--gold-hi));box-shadow:0 0 12px rgba(232,210,155,.55)}
+.result-card{border-radius:16px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.result-card.rank1{box-shadow:0 0 0 1px var(--accent),0 18px 40px rgba(200,169,107,.2)}
+.meter{height:8px;border-radius:99px;box-shadow:0 1px 3px rgba(0,0,0,.5) inset}
+.meter-fill{border-radius:99px;background:linear-gradient(90deg,#b8801f,#e8b04a)}
+.section-title{letter-spacing:.14em}
+
+/* Assistent en meldingen */
+.assistant-popup .assistant-avatar{box-shadow:0 8px 20px rgba(0,0,0,.5),0 0 0 2px rgba(200,169,107,.6)}
+.assistant-menu-btn{border-radius:12px;box-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .12s,background .2s}
+.assistant-menu-btn:active{transform:translateY(2px);box-shadow:none}
+
+/* Binnenkomst-animatie */
+#app>*{animation:yrise .6s var(--ease) both}
+@keyframes yrise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .card{transform:none!important}
+}
+@media (max-width:640px){.btn{padding:13px 18px}.card{border-radius:16px}}
+
+/* Veiligheid: vaste (fixed) pop-ups en waarschuwingen binnen een kaart mogen niet aan de kaart "vastplakken". */
+.card:has(.assistant-popup,.redflag-overlay,.redflag-banner){-webkit-backdrop-filter:none;backdrop-filter:none;transform:none!important;will-change:auto;animation:none}
